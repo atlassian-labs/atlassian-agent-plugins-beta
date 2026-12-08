@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  codexPluginNames,
   compareVersions,
   parseVersion,
   pluginNames,
@@ -63,4 +64,17 @@ test('reads plugin names from the marketplace and versions from each plugin', ()
   assert.equal(pluginVersion('memory', dir), '0.1.0')
   write('memory', '.codex-plugin', '0.1.1')
   assert.throws(() => pluginVersion('memory', dir), /versions differ/)
+})
+
+test('reads a Claude-only plugin version without a Codex manifest', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'release-version-'))
+  mkdirSync(join(dir, 'jira', '.claude-plugin'), { recursive: true })
+  writeFileSync(join(dir, 'jira', '.claude-plugin', 'plugin.json'), JSON.stringify({ name: 'jira', version: '0.24.0' }))
+  assert.equal(pluginVersion('jira', dir), '0.24.0')
+})
+
+test('lists the plugins the Codex marketplace offers', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'release-version-'))
+  writeFileSync(join(dir, 'codex.json'), JSON.stringify({ plugins: [{ name: 'memory' }] }))
+  assert.deepEqual(codexPluginNames(join(dir, 'codex.json')), ['memory'])
 })

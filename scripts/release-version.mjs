@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
@@ -43,12 +43,21 @@ export function pluginNames(marketplacePath = resolve(root, '.claude-plugin/mark
   return names
 }
 
+// The plugins Codex can install: a Claude-only plugin (jira) is absent from this listing.
+export function codexPluginNames(marketplacePath = resolve(root, '.agents/plugins/marketplace.json')) {
+  return JSON.parse(readFileSync(marketplacePath, 'utf8')).plugins.map((plugin) => plugin.name)
+}
+
+// The Claude manifest is required; a Codex manifest, where the plugin ships one, must agree with it.
 export function pluginVersion(name, pluginsDir = resolve(root, 'plugins')) {
-  const manifest = (host) => JSON.parse(readFileSync(resolve(pluginsDir, name, host, 'plugin.json'), 'utf8'))
-  const claude = manifest('.claude-plugin')
-  const codex = manifest('.codex-plugin')
-  if (claude.name !== name || codex.name !== name) throw new Error(`Plugin manifest names must be ${name}`)
-  if (claude.version !== codex.version) throw new Error(`${name}: Claude and Codex plugin versions differ`)
+  const path = (host) => resolve(pluginsDir, name, host, 'plugin.json')
+  const claude = JSON.parse(readFileSync(path('.claude-plugin'), 'utf8'))
+  if (claude.name !== name) throw new Error(`Plugin manifest names must be ${name}`)
+  if (existsSync(path('.codex-plugin'))) {
+    const codex = JSON.parse(readFileSync(path('.codex-plugin'), 'utf8'))
+    if (codex.name !== name) throw new Error(`Plugin manifest names must be ${name}`)
+    if (claude.version !== codex.version) throw new Error(`${name}: Claude and Codex plugin versions differ`)
+  }
   parseVersion(claude.version)
   return claude.version
 }
