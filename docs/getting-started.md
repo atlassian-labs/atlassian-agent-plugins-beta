@@ -8,13 +8,13 @@ This guide takes you from nothing to a working install of the `jira` plugin.
 
 ## 1. Check the prerequisites
 
-| Requirement                                                                                 | Check with                              | Notes                                            |
-| ------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------ |
-| [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex) | `claude --version` or `codex --version` | Either host loads the plugin.                    |
-| Node.js 20.6 or later                                                                       | `node --version`                        | Needed by the plugin's hooks and scripts.        |
-| An Atlassian account with access to a Jira site                                             | Sign in to your site                    | The plugin acts as you; it grants no new access. |
+| Requirement                                     | Check with           | Notes                                            |
+| ----------------------------------------------- | -------------------- | ------------------------------------------------ |
+| [Claude Code](https://code.claude.com/docs)     | `claude --version`   | The `jira` plugin is for Claude Code only.       |
+| Node.js 20.6 or later                           | `node --version`     | Needed by the plugin's hooks and scripts.        |
+| An Atlassian account with access to a Jira site | Sign in to your site | The plugin acts as you; it grants no new access. |
 
-If neither `claude` nor `codex` is found, install one first — nothing below will work without it.
+If `claude` is not found, install it first — nothing below will work without it.
 
 ## 2. Add the marketplace
 
@@ -23,14 +23,12 @@ not install anything; it tells the host where to look.
 
 ```bash
 claude plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git
-codex plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git
 ```
 
 ## 3. Install the plugin
 
 ```bash
 claude plugin install jira@atlassian-beta-marketplace
-codex plugin add jira@atlassian-beta-marketplace
 ```
 
 The `@atlassian-beta-marketplace` suffix names the marketplace to install from. It is
@@ -42,7 +40,6 @@ Plugins load at session start, so **start a new session**. Then:
 
 ```bash
 claude plugin list
-codex plugin list
 ```
 
 `jira` should appear as installed and enabled, with its version. If it does not,

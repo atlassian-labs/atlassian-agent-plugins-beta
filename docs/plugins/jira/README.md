@@ -17,7 +17,7 @@ Ask your coding agent in plain English to read, create, update and work on Jira 
 you finish, it opens the pull request and writes a summary of what was done back to the work
 item, so the work item shows what was done without you updating it by hand.
 
-- **Works with:** Claude Code and Codex, in the desktop app or on the command line.
+- **Works with:** Claude Code, in the desktop app or on the command line.
 - **Where it runs:** locally, on your machine, in your own repositories.
 - **New here?** Ask your agent _"How do I use jira-workflows?"_ to see the built-in guide.
 
@@ -69,24 +69,8 @@ claude plugin list
 You should see `jira` in the list. Then ask: _"How do I use jira-workflows?"_ The agent shows a
 short guide, and you can ask this again at any time.
 
-### Codex
-
-Run these in your terminal. The first adds the early access marketplace and the second installs
-the plugin.
-
-```bash
-codex plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git
-codex plugin add jira@atlassian-beta-marketplace
-```
-
-Start a new Codex session, then check that the plugin is active:
-
-```bash
-codex plugin list
-```
-
-You should see `jira` in the list. Then ask: _"How do I use jira-workflows?"_ The agent shows a
-short guide, and you can ask this again at any time.
+The plugin is for Claude Code only. If you installed it in Codex before 0.24.0, it no longer
+updates there: remove it with `codex plugin remove jira@atlassian-beta-marketplace`.
 
 Full instructions, including updating, uninstalling, and installing from a local checkout, are in
 [docs/installation.md](../../../docs/installation.md).
@@ -167,10 +151,9 @@ was already written to work items: edit or delete those comments and details in 
 | Tool        | To turn it off                                                                                                                       | To remove it                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
 | Claude Code | `claude plugin disable jira@atlassian-beta-marketplace`, or use `/plugin` in a session. Turn it back on with `claude plugin enable`. | `claude plugin uninstall jira@atlassian-beta-marketplace` |
-| Codex       | Remove the plugin (Codex has no separate disable command).                                                                           | `codex plugin remove jira@atlassian-beta-marketplace`     |
 
-Not sure of the exact plugin name on your machine? Run `claude plugin list` or
-`codex plugin list` and use the name shown.
+Not sure of the exact plugin name on your machine? Run `claude plugin list` and use the name
+shown.
 
 ## Troubleshooting
 

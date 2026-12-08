@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- [Claude Code](https://code.claude.com/docs) or [Codex](https://developers.openai.com/codex) —
-  the plugin ships a manifest for each host. Other agent harnesses cannot load it as-is.
+- [Claude Code](https://code.claude.com/docs). The `jira` plugin ships a Claude Code manifest
+  only; Codex can install the `memory` plugin instead. Other agent harnesses cannot load it as-is.
 - The Atlassian Teamwork Graph CLI, `twg` — the plugin drives it and does not bundle it.
   Install it from <https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/>
   and sign in with `twg login`. Sign-in is interactive and needs a real terminal.
@@ -35,13 +35,6 @@ claude plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-
 claude plugin install jira@atlassian-beta-marketplace
 ```
 
-Codex:
-
-```bash
-codex plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git
-codex plugin add jira@atlassian-beta-marketplace
-```
-
 Start a new session afterwards — plugins load at session start.
 
 ## Verify
@@ -49,9 +42,6 @@ Start a new session afterwards — plugins load at session start.
 ```bash
 claude plugin list                 # is it installed and enabled?
 claude plugin marketplace list     # is the marketplace registered?
-
-codex plugin list
-codex plugin marketplace list
 ```
 
 ## Update
@@ -59,9 +49,6 @@ codex plugin marketplace list
 ```bash
 claude plugin marketplace update atlassian-beta-marketplace
 claude plugin update jira
-
-codex plugin marketplace upgrade atlassian-beta-marketplace
-codex plugin add jira@atlassian-beta-marketplace
 ```
 
 Then restart your session. Check the version in `claude plugin list` against
@@ -86,10 +73,10 @@ claude plugin enable jira
 ```bash
 claude plugin uninstall jira
 claude plugin marketplace remove atlassian-beta-marketplace
-
-codex plugin remove jira@atlassian-beta-marketplace
-codex plugin marketplace remove atlassian-beta-marketplace
 ```
+
+If you installed the Jira plugin in Codex before it became Claude Code only, it no longer
+updates there. Remove it with `codex plugin remove jira@atlassian-beta-marketplace`.
 
 Uninstalling removes the plugin from Claude Code. It changes nothing in Jira: anything the
 plugin already wrote to your Atlassian sites stays there.

@@ -1,4 +1,5 @@
 // Prints the plugins the Claude marketplace lists, one per line, for CI and npm scripts.
-import { pluginNames } from './release-version.mjs'
+// With --codex, prints the plugins the Codex marketplace lists instead.
+import { codexPluginNames, pluginNames } from './release-version.mjs'
 
-console.log(pluginNames().join('\n'))
+console.log((process.argv[2] === '--codex' ? codexPluginNames() : pluginNames()).join('\n'))

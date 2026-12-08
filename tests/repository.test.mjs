@@ -19,6 +19,10 @@ const pluginDirs = readdirSync(join(repoRoot, 'plugins'), { withFileTypes: true 
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
 
+// A Claude-only plugin (jira) ships no Codex manifest; every other check below covers the hosts it does ship.
+const hasCodexManifest = (name) => existsSync(join(repoRoot, 'plugins', name, '.codex-plugin', 'plugin.json'))
+const hostsOf = (name) => (hasCodexManifest(name) ? ['.claude-plugin', '.codex-plugin'] : ['.claude-plugin'])
+
 describe('marketplace manifest', () => {
   test('lists every plugin directory, and only those', () => {
     assert.deepEqual(
@@ -39,14 +43,13 @@ describe('marketplace manifest', () => {
     assert.ok(marketplace.description?.length > 20, 'marketplace.description is too thin to be useful')
   })
 
-  test('Codex manifest shares the marketplace name and lists the same plugins', () => {
+  test('Codex manifest shares the marketplace name and lists only plugins that ship a Codex manifest', () => {
     // `<plugin>@<marketplace>` has to be the same string on both hosts.
     assert.equal(codexMarketplace.name, marketplace.name, 'Codex and Claude marketplace names have drifted')
-    assert.deepEqual(
-      codexMarketplace.plugins.map((plugin) => plugin.name).sort(),
-      marketplace.plugins.map((plugin) => plugin.name).sort(),
-      '.agents/plugins/marketplace.json and .claude-plugin/marketplace.json list different plugins',
-    )
+    for (const plugin of codexMarketplace.plugins) {
+      assert.ok(pluginDirs.includes(plugin.name), `${plugin.name}: listed for Codex but has no plugins/${plugin.name}/`)
+      assert.ok(hasCodexManifest(plugin.name), `${plugin.name}: listed for Codex but ships no .codex-plugin/plugin.json`)
+    }
     for (const plugin of codexMarketplace.plugins) {
       assert.deepEqual(
         plugin.source,
@@ -79,20 +82,20 @@ describe('plugin manifests', () => {
       const releaseToolingTodo = { todo: 'fix in the release tooling that writes plugins/<name>/' }
 
       test('points at this public repository, not the internal source', releaseToolingTodo, () => {
-        for (const host of ['.claude-plugin', '.codex-plugin']) {
+        for (const host of hostsOf(name)) {
           const { repository } = readJson('plugins', name, host, 'plugin.json')
           assert.equal(repository, 'https://github.com/atlassian-labs/atlassian-agent-plugins-beta', `${name}/${host}: repository`)
         }
       })
 
       test('carries no internal release naming', releaseToolingTodo, () => {
-        for (const host of ['.claude-plugin', '.codex-plugin']) {
+        for (const host of hostsOf(name)) {
           const text = JSON.stringify(readJson('plugins', name, host, 'plugin.json'))
           assert.doesNotMatch(text, /dogfood/i, `${name}/${host}: published manifests must not use internal release names`)
         }
       })
 
-      test('Claude and Codex manifests have the same version', () => {
+      test('Claude and Codex manifests have the same version', { skip: !hasCodexManifest(name) && 'Claude-only plugin' }, () => {
         const codex = readJson('plugins', name, '.codex-plugin', 'plugin.json')
         assert.equal(codex.name, manifest.name)
         assert.equal(codex.version, manifest.version)

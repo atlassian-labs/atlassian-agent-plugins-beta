@@ -62,10 +62,11 @@ jobs:
       # Codex has no `plugin validate`; `plugin add` is the closest check. It parses both
       # manifests and resolves the marketplace source path, failing non-zero on invalid
       # JSON or a missing plugin directory. Pinned for the same reason as the Claude CLI.
+      # Only the plugins the Codex marketplace lists: a Claude-only plugin ships no Codex manifest.
       - name: Validate Codex marketplace
         run: |
           npx --yes @openai/codex@0.160.1 plugin marketplace add .
-          for plugin in $(node scripts/plugin-names.mjs); do
+          for plugin in $(node scripts/plugin-names.mjs --codex); do
             npx --yes @openai/codex@0.160.1 plugin add "$plugin@atlassian-beta-marketplace"
           done
 

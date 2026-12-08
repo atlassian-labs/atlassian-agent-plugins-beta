@@ -73,9 +73,10 @@ claude plugin install memory@atlassian-beta-marketplace
 
 ```bash
 codex plugin marketplace add https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git
-codex plugin add jira@atlassian-beta-marketplace
 codex plugin add memory@atlassian-beta-marketplace
 ```
+
+The Jira plugin is for Claude Code only, so Codex offers just the Memory plugin.
 
 Start a new session, then run `claude plugin list` or `codex plugin list` to check which plugins
 are active. Full instructions, including updating, uninstalling, and installing from a local
