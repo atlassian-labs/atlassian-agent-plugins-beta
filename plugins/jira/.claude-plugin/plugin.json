@@ -2,22 +2,19 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "jira",
   "displayName": "Atlassian Jira Workflows",
-  "version": "0.23.1",
-  "description": "Drive Jira from Claude Code: read, search by JQL, triage duplicates, create and update work items, transition and comment, claim an item to assign it to yourself and start it, and publish the changes for an item with a pull request and a writeback comment. Try \"let's work on JLAD-8\", \"publish the changes for JLAD-8\", or \"find duplicates of this bug\".",
+  "version": "0.24.0",
+  "description": "Drive Jira from Claude Code: read, search by JQL, create and update work items, transition and comment, claim an item to assign it to yourself and start it, and publish the changes for an item with a pull request and a writeback comment. Try \"let's work on JLAD-8\" or \"publish the changes for JLAD-8\".",
   "author": {
     "name": "Atlassian"
   },
   "repository": "https://github.com/atlassian-labs/atlassian-agent-plugins-beta",
-  "types": "./hooks/jira-view/types/index.d.ts",
+  "types": "./mods/jira/types/index.d.ts",
+  "mcpServers": "./.mcp.json",
   "keywords": [
     "atlassian",
     "jira",
-    "twg",
-    "teamwork graph",
     "work item",
     "jql",
-    "workflow",
-    "triage",
-    "duplicates"
+    "workflow"
   ]
 }

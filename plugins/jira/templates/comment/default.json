@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "comment",
+  "description": "Outcome, summary, and the pull request link.",
+  "required": ["outcome", "summary"],
+  "fields": [
+    {
+      "name": "outcome",
+      "format": "prose",
+      "length": {
+        "unit": "sentences",
+        "min": 1,
+        "max": 2
+      },
+      "guidance": "One or two short sentences on the end result."
+    },
+    {
+      "name": "summary",
+      "format": "bullets",
+      "length": {
+        "unit": "items",
+        "min": 2,
+        "max": 6
+      },
+      "guidance": "What was done, one sentence per bullet, in the item's own terms. Not a list of files, not a restatement of the criteria."
+    }
+  ],
+  "body": "## Outcome\n\n{{field.outcome}}\n\n## Agent summary\n\n{{field.summary}}\n\n## Artefacts\n\n**Pull request:** {{pullRequest.url}}\n"
+}
