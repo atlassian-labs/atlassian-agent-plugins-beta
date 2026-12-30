@@ -47,32 +47,38 @@ see [troubleshooting.md](troubleshooting.md).
 
 ## 5. Complete plugin setup
 
-<!-- SCAFFOLD: replace once the skill content lands. Must cover:
-     - the Atlassian CLI the plugin drives, and how a user installs it
-     - how a user signs in, and that OAuth needs a real interactive terminal
-     - how a user confirms setup succeeded -->
+The plugin reaches Jira through the Atlassian MCP server, which it ships with. Sign in to it
+once:
 
-The plugin drives the Atlassian Teamwork Graph CLI, `twg`, which it does not bundle. Install
-it from <https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/> and sign
-in with `twg login`; sign-in is interactive and needs a real terminal.
+1. In the new session, run `/mcp`.
+2. Choose the Atlassian server and sign in with your Atlassian account in the browser. Sign-in
+   is interactive, so the agent cannot do it for you.
+3. Ask _"Show me PROJ-123"_ with one of your own work item keys to confirm it works.
+
+The plugin does not use the `twg` command-line tool. If you installed a version before 0.24.0,
+which did, see **Already installed?** in the
+[Jira plugin README](plugins/jira/README.md#already-installed).
 
 ## 6. Run your first task
 
-<!-- SCAFFOLD: replace with real, tested examples once the skill content lands. -->
-
-Once setup is complete, the intended entry point is a Jira key:
+Use plain language. A work item key such as PROJ-123, or a pasted Jira link, both work. Start
+by reading one of your own work items:
 
 ```
-> work PROJ-123
+> Show me PROJ-123
 ```
 
-The plugin reads the item, plans the change, applies it, reviews its own work against the
-item's Done-when criteria, and posts a change summary back to Jira.
+Then take one from start to finish:
 
-> [!NOTE]
-> The plugin currently published in this channel is a scaffold: it installs cleanly but
-> ships no skills yet. The example above describes what this channel is being built to
-> deliver, not what today's release does.
+1. Say _"Let's work on PROJ-123."_ The agent assigns the work item to you, moves it to In
+   Progress and creates a branch named after it.
+2. Make the change with the agent.
+3. Say _"Publish the changes for PROJ-123."_ The agent shows you the summary comment and the
+   pull request description. Once you approve them, it pushes the branch, opens the pull
+   request, posts the summary on the work item and moves it to review.
+
+Ask _"How do I use jira-workflows?"_ at any time to see the built-in guide. More requests and
+worked examples are in the [Jira plugin README](plugins/jira/README.md#what-you-can-do).
 
 ## Where to go next
 

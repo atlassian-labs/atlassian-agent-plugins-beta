@@ -6,14 +6,18 @@ disclosure in the plugin's README.
 
 ## What every plugin has in common
 
-- **It runs on your machine and acts as you.** Plugins call Atlassian through the `twg`
-  command-line tool, using your own Atlassian credentials. They add no server in the middle
-  and grant no access you did not already have.
+- **It runs on your machine and acts as you.** Plugins call Atlassian with your own Atlassian
+  account and grant no access you did not already have. The Jira plugin calls Atlassian
+  through the Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`), which Atlassian hosts.
+  The Memory plugin calls Atlassian through the `twg` command-line tool.
 - **What your agent sends to your model provider is unchanged.** Whatever your agent sends as
   part of the conversation, including content a plugin fetched, takes the same path your
   prompts already take. Your agent's own data policy governs it.
-- **Credentials stay with `twg`.** No plugin stores, reads, or forwards credentials. Sign-in
-  is interactive and happens in your terminal, not through the agent.
+- **Plugins do not handle your credentials.** No plugin stores, reads, or forwards them, and
+  sign-in is interactive, not done by the agent. For the Jira plugin you sign in to the
+  Atlassian MCP server from your agent's `/mcp` menu, and your agent holds that sign-in. For
+  the Memory plugin you sign in with `twg login` in your terminal, and the credentials stay
+  with `twg`.
 - **Analytics can be turned off.** Plugins send usage analytics to Atlassian (see each
   plugin below). Analytics never include prompt text. Set `DO_NOT_TRACK=1` in the
   environment your agent runs in to stop them; queued events are then discarded rather than

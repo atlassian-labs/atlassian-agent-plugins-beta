@@ -51,9 +51,9 @@ Program, and an organization admin must turn it on first.
 - Node.js 20.6 or later (22 or later for the Memory plugin).
 - Permission to add this repository as a plugin marketplace. If your organisation restricts which
   plugin marketplaces can be added, ask your administrator to allow it before you install.
-- Atlassian's **twg** command-line tool, installed and signed in. See the
+- For the Memory plugin, Atlassian's **twg** command-line tool, installed and signed in. See the
   [twg installation guide](https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/).
-  To sign in, run `twg login` in your own terminal.
+  To sign in, run `twg login` in your own terminal. The Jira plugin does not need it.
 - Git, and a Bitbucket or GitHub repository if you want the agent to open pull requests.
 
 ## Install
@@ -82,6 +82,21 @@ Start a new session, then run `claude plugin list` or `codex plugin list` to che
 are active. Full instructions, including updating, uninstalling, and installing from a local
 checkout, are in [docs/installation.md](docs/installation.md).
 
+## Already installed?
+
+If you installed the Jira plugin before 0.24.0, you have the version that drove Jira through the
+`twg` command-line tool. From 0.24.0 it uses the Atlassian MCP server instead, and you sign in to
+that separately. Update in Claude Code:
+
+```bash
+claude plugin marketplace update atlassian-beta-marketplace
+claude plugin update jira@atlassian-beta-marketplace
+```
+
+Start a new session, run `/mcp`, and sign in to the `atlassian` server. The full steps, and what
+changed, are in **Already installed?** in the
+[Jira plugin README](docs/plugins/jira/README.md#already-installed).
+
 ## Turn off a plugin
 
 Each plugin can be turned off on its own. See **Turn off the plugin** in the
@@ -95,8 +110,9 @@ Each plugin can be turned off on its own. See **Turn off the plugin** in the
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The plugin does not appear after installing                                     | Run `/reload-plugins`, or start a new session.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Adding the marketplace is refused, or the plugin never appears after you add it | Your organisation may restrict which plugin marketplaces can be added. Ask your administrator to allow `https://github.com/atlassian-labs/atlassian-agent-plugins-beta.git`, and its SSH address `git@github.com:atlassian-labs/atlassian-agent-plugins-beta.git` if your policy permits only SSH. In Claude Code, add the marketplace with the address your policy permits, for example `claude plugin marketplace add git@github.com:atlassian-labs/atlassian-agent-plugins-beta.git`. |
-| `twg: command not found`                                                        | Install the twg tool using the [installation guide](https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/).                                                                                                                                                                                                                                                                                                                                                        |
-| `AUTH_REQUIRED` in a response                                                   | You are not signed in. Run `twg login` in your own terminal; the agent cannot do this for you.                                                                                                                                                                                                                                                                                                                                                                                           |
+| The Jira plugin says the Atlassian connector is waiting for you to sign in      | Run `/mcp` in a session, choose the Atlassian server and sign in. The agent cannot do this for you.                                                                                                                                                                                                                                                                                                                                                                                      |
+| `twg: command not found` (Memory plugin)                                        | Install the twg tool using the [installation guide](https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/).                                                                                                                                                                                                                                                                                                                                                        |
+| `AUTH_REQUIRED` in a response (Memory plugin)                                   | You are not signed in to twg. Run `twg login` in your own terminal; the agent cannot do this for you.                                                                                                                                                                                                                                                                                                                                                                                    |
 
 Problems with one plugin are covered in its README. More help is in
 [docs/troubleshooting.md](docs/troubleshooting.md).
