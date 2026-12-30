@@ -4,9 +4,12 @@
 
 - [Claude Code](https://code.claude.com/docs). The `jira` plugin ships a Claude Code manifest
   only; Codex can install the `memory` plugin instead. Other agent harnesses cannot load it as-is.
-- The Atlassian Teamwork Graph CLI, `twg` — the plugin drives it and does not bundle it.
-  Install it from <https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/>
-  and sign in with `twg login`. Sign-in is interactive and needs a real terminal.
+- For the `memory` plugin only: the Atlassian Teamwork Graph CLI, `twg` — the plugin drives it
+  and does not bundle it. Install it from
+  <https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/> and sign in with
+  `twg login`. Sign-in is interactive and needs a real terminal. The `jira` plugin does not use
+  `twg`: from 0.24.0 it reaches Jira through the Atlassian MCP server, which you
+  [sign in to](#sign-in) after installing.
 - Node.js 20.6 or later — used by the plugin's hooks and scripts.
 - Git — Claude Code clones the marketplace repository over your existing git credentials.
 - An Atlassian account with access to the Jira site you want to work against.
@@ -37,6 +40,13 @@ claude plugin install jira@atlassian-beta-marketplace
 
 Start a new session afterwards — plugins load at session start.
 
+## Sign in
+
+The `jira` plugin ships the Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`) and
+reaches Jira through it. In a new session, run `/mcp`, choose the Atlassian server and sign in
+with your Atlassian account in the browser. Sign-in is interactive, so the agent cannot do it for
+you. A `twg login` does not sign you in to this server.
+
 ## Verify
 
 ```bash
@@ -53,6 +63,10 @@ claude plugin update jira
 
 Then restart your session. Check the version in `claude plugin list` against
 `plugins/jira/.claude-plugin/plugin.json` to confirm the update took.
+
+Updating the `jira` plugin from a version before 0.24.0 moves you from the `twg` command-line
+tool to the Atlassian MCP server, so [sign in](#sign-in) once after the update. See
+**Already installed?** in the [Jira plugin README](plugins/jira/README.md#already-installed).
 
 > [!IMPORTANT]
 > There is no pinning. Beta plugins are expected to change under you, sometimes in

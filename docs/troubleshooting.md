@@ -36,28 +36,37 @@ claude plugin list
 
 ## The plugin is installed but does nothing
 
-Check what the release you have actually ships:
+1. **The agent did not pick the plugin for your request.** Start the request with
+   `/jira:jira-workflows`, for example `/jira:jira-workflows show me PROJ-123`. If that works
+   but the plain request did not, please [let us know](support.md).
+2. **You are not signed in.** Run `/mcp` and check the Atlassian server is connected. See
+   [Authentication errors](#authentication-errors).
+3. **You have an old version.** Run `claude plugin list`, note the version, and compare it
+   against `plugins/jira/.claude-plugin/plugin.json` on `main`. To update, see
+   [installation.md](installation.md#update).
 
-```bash
-claude plugin list        # note the version
-```
+## `twg: command not found`
 
-Compare against the version in `plugins/jira/.claude-plugin/plugin.json` on `main`.
-The current release in this channel is a **scaffold**: it installs and validates cleanly but
-ships no skills yet, so an installed-and-enabled plugin doing nothing is expected rather
-than broken.
+Only the `memory` plugin drives the `twg` command-line tool, which it does not bundle.
+`command not found` means `twg` is not installed or is not on your `PATH`. Install it from
+<https://developer.atlassian.com/cloud/twg-cli/getting-started/installation/>.
 
-## `command not found` for the Atlassian CLI
-
-The plugin drives an Atlassian CLI that it does not bundle. `command not found` means the
-CLI is not installed or is not on your `PATH` — plugin setup has not been completed. See
-[getting-started.md](getting-started.md#5-complete-plugin-setup).
+The `jira` plugin does not use `twg`. If it asks for `twg`, you have a version before 0.24.0:
+update it as described in **Already installed?** in the
+[Jira plugin README](plugins/jira/README.md#already-installed).
 
 ## Authentication errors
 
-An auth error means you are not signed in to the CLI, or your session has expired.
-Sign-in is interactive: it needs a real terminal, so the agent will hand you a command to
-run yourself rather than running it for you. That is deliberate, not a bug.
+Sign-in is interactive, so the agent will tell you what to run rather than doing it for you.
+That is deliberate, not a bug.
+
+- **`jira` plugin** — the agent reports that the Atlassian connector is waiting for you to
+  sign in, or is not connected. Run `/mcp`, choose the Atlassian server and sign in. If the
+  server is listed as turned off or not approved, turn it on or approve it there. If your
+  organization's MCP policy refuses it, ask your administrator to allow
+  `https://mcp.atlassian.com/v2/mcp`.
+- **`memory` plugin** — an auth error such as `AUTH_REQUIRED` means you are not signed in to
+  `twg`, or your session has expired. Run `twg login` in your own terminal.
 
 If you are signed in but get permission errors on a specific item, check you can open that
 item in a browser as the same account. The plugin acts as you — it cannot see anything you

@@ -75,6 +75,38 @@ updates there: remove it with `codex plugin remove jira@atlassian-beta-marketpla
 Full instructions, including updating, uninstalling, and installing from a local checkout, are in
 [docs/installation.md](../../../docs/installation.md).
 
+## Already installed?
+
+If you installed the plugin before 0.24.0, you have the version that drove Jira through the `twg`
+command-line tool. From 0.24.0 the plugin uses the Atlassian MCP server instead. To move to it:
+
+1. Update the marketplace and the plugin:
+
+   ```bash
+   claude plugin marketplace update atlassian-beta-marketplace
+   claude plugin update jira@atlassian-beta-marketplace
+   ```
+
+2. Start a new Claude Code session. Run `claude plugin list` and check that `jira` shows version
+   0.24.0 or later.
+3. In the session, run `/mcp`, choose the `atlassian` server and sign in with your Atlassian
+   account in the browser. Your `twg login` does not carry over, and the agent cannot sign in for
+   you.
+4. Ask _"Show me PROJ-123"_ with one of your own work item keys to check it works.
+
+What changes for you:
+
+- The Jira plugin no longer uses `twg`. Keep it installed if you use the Memory plugin, which
+  still needs it.
+- What you ask for stays the same: the requests in [What you can do](#what-you-can-do) work as
+  before.
+- If the update does not take, uninstall and install again:
+
+  ```bash
+  claude plugin uninstall jira@atlassian-beta-marketplace
+  claude plugin install jira@atlassian-beta-marketplace
+  ```
+
 ## Examples
 
 ### Create a work item
@@ -161,7 +193,7 @@ shown.
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The agent did not use the plugin for your Jira request                          | Start your request with `/jira:jira-workflows`, for example `/jira:jira-workflows show me PROJ-123`. If that works but the plain request did not, please let us know.                                                                                                                                                                                                                                                                                                                    |
 
-For problems shared by every plugin, such as installation, `twg` and sign-in, see the
+For problems shared by every plugin, such as installation and sign-in, see the
 [main README](../../../README.md#troubleshooting) and [docs/troubleshooting.md](../../../docs/troubleshooting.md).
 
 ## Data and privacy
